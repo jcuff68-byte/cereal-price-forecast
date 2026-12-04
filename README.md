@@ -1,6 +1,8 @@
 # Forecasting Rice, Wheat, and Corn Prices
 
-**Author:** Jacob Henley · **Code:** https://code.vt.edu/henleyjt/cereal-price-forecast
+**Author:** Jacob Henley
+
+**Code:** https://github.com/jcuff68-byte/cereal-price-forecast (public) · mirror: https://code.vt.edu/henleyjt/cereal-price-forecast (VT GitLab, private)
 
 ## Project's function
 
@@ -91,8 +93,11 @@ Results of the engineering task:
 
 ## Code
 
-https://code.vt.edu/henleyjt/cereal-price-forecast — download the repository as a zip,
-unzip it and run the quick start below. No external service is required.
+- **GitHub (public):** https://github.com/jcuff68-byte/cereal-price-forecast
+- **Virginia Tech GitLab (private mirror):** https://code.vt.edu/henleyjt/cereal-price-forecast
+
+Both hold the same commit contents. Download either as a zip, unzip it and run the
+quick start below. No external service, API key or account is required.
 
 ## Thorough Investigation
 
