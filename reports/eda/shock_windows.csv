@@ -1,0 +1,10 @@
+window,commodity,start_price,peak_price,peak_month,peak_vs_start_pct
+2007-08 food price crisis,wheat,176.0,419.6,2008-03-01,138.4
+2007-08 food price crisis,rice,313.0,907.0,2008-04-01,189.8
+2007-08 food price crisis,corn,164.8,287.1,2008-06-01,74.2
+2010-11 price spike,wheat,222.3,338.8,2011-02-01,52.4
+2010-11 price spike,rice,441.8,532.0,2010-12-01,20.4
+2010-11 price spike,corn,163.8,319.3,2011-04-01,95.0
+2020-22 COVID / Ukraine,wheat,228.1,334.5,2021-10-01,46.6
+2020-22 COVID / Ukraine,rice,494.0,564.0,2020-04-01,14.2
+2020-22 COVID / Ukraine,corn,162.4,305.3,2021-05-01,88.0

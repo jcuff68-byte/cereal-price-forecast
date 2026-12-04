@@ -1,0 +1,4 @@
+commodity,wheat,rice,corn
+wheat,1.0,-0.009,0.483
+rice,-0.009,1.0,0.131
+corn,0.483,0.131,1.0

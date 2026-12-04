@@ -1,0 +1,7 @@
+commodity,series,adf_stat,p_value,stationary_5pct,seasonal_strength,trend_strength
+wheat,log level,-1.874,0.3446,False,,
+wheat,monthly log change,-15.997,0.0,True,0.122,0.923
+rice,log level,-1.389,0.5877,False,,
+rice,monthly log change,-9.121,0.0,True,0.024,0.919
+corn,log level,-1.57,0.4988,False,,
+corn,monthly log change,-7.153,0.0,True,0.006,0.918

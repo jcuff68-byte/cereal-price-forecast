@@ -1,0 +1,91 @@
+# Pipeline configuration. Values can be overridden with environment variables
+# (see .env.example). Edit the `columns` block if the Kaggle file's headers differ.
+
+project: cereal-price-forecast
+
+# local = everything under ./data (no AWS calls, no cost)
+# aws   = the lake is an S3 bucket
+mode: local
+
+# SQL layer over the lake's Parquet tables.
+# duckdb = query the files directly, in-process and free (needs only S3 access)
+# athena = also register the tables in the Glue Data Catalog for Amazon Athena
+#          (needs glue:* and athena:* permissions, which the class account does not grant)
+warehouse: duckdb
+
+source:
+  # The Kaggle CSV, committed to the repo as the raw snapshot.
+  path: data/raw/rice_wheat_corn_prices.csv
+  url: https://www.kaggle.com/datasets/timmofeyy/-cerial-prices-changes-within-last-30-years
+
+# Raw column names in the source file -> what they mean.
+# If the real file uses different headers, change only the left-hand values.
+columns:
+  year: Year
+  month: Month
+  inflation_rate: Inflation_rate
+  commodities:
+    wheat:
+      nominal: Price_wheat_ton
+      real: Price_wheat_ton_infl
+    rice:
+      nominal: Price_rice_ton
+      real: Price_rice_ton_infl
+    corn:
+      nominal: Price_corn_ton
+      real: Price_corn_ton_infl
+
+local:
+  root: data/lake          # local stand-in for the S3 bucket
+
+aws:
+  region: us-east-1
+  bucket: henleyjt-s3
+  prefix: cereal-forecast                  # folder inside the bucket that holds the lake
+  glue_database: henleyjt_cereal_forecast
+  athena_workgroup: henleyjt-cereal-forecast
+  athena_output: s3://henleyjt-s3/cereal-forecast/athena-results/
+
+# Zones (prefixes) in the lake
+zones:
+  raw: raw
+  clean: clean
+  marts: marts
+  manifests: manifests
+  reports: reports
+
+validation:
+  min_year: 1960
+  max_year: 2030
+  max_gap_months: 2        # gaps up to this length are interpolated; longer ones fail
+  min_rows: 24
+
+transform:
+  outlier_z: 3.5           # rolling z-score on monthly % change
+  outlier_window: 24
+  lags: [1, 3, 6, 12]
+  rolling_windows: [3, 12]
+
+eda:
+  output_dir: reports/eda
+
+model:
+  target: price_usd_ton     # nominal price; price_real_usd_ton is incomplete in the last month
+  season: 12
+  horizon: 12               # forecast 1..12 months ahead (6 and 12 are reported separately)
+  models: [naive, seasonal_naive, ets, sarima]
+  # Rolling-origin backtest: the last `test_months` are held out. The first origin
+  # trains on everything before them, then the origin moves forward `step_months`
+  # at a time and every model is refitted.
+  test_months: 72
+  step_months: 1
+  min_train_months: 120
+  # SARIMA order is picked by AIC on the first training window only.
+  sarima_grid:
+    p: [0, 1, 2]
+    d: 1
+    q: [0, 1, 2]
+    P: [0, 1]
+    D: 0
+    Q: [0, 1]
+  output_dir: reports/model
